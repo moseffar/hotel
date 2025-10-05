@@ -1,0 +1,106 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 224 71.4% 4.1%;
+  --card: 0 0% 100%;
+  --card-foreground: 224 71.4% 4.1%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 224 71.4% 4.1%;
+  --primary: 210 100% 56%; /* Chefchaouen Blue */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 30 94% 76%; /* Warm Accent (e.g., terracotta/gold) */
+  --secondary-foreground: 224 71.4% 4.1%;
+  --muted: 220 14.3% 95.9%;
+  --muted-foreground: 220 8.9% 46.1%;
+  --accent: 220 14.3% 95.9%;
+  --accent-foreground: 224 71.4% 4.1%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 210 100% 56%;
+  --radius: 0.75rem;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', serif;
+}
+
+.chefchaouen-blue-gradient {
+  background: linear-gradient(135deg, #2B6CB0 0%, #4A90E2 50%, #63B3ED 100%);
+}
+
+.warm-accent-gradient {
+  background: linear-gradient(135deg, #F6AD55 0%, #ED8936 50%, #DD6B20 100%);
+}
+
+.moroccan-pattern-light {
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(43, 108, 176, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(246, 173, 85, 0.05) 0%, transparent 40%);
+  background-color: #f7fafc; /* Light gray-blue */
+}
+
+.glass-effect-light {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(43, 108, 176, 0.1);
+}
+
+.text-shadow-subtle {
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.hover-lift-subtle {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift-subtle:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(43, 108, 176, 0.1);
+}
+
+.card-hover-effect {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.card-hover-effect:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px -10px rgba(43, 108, 176, 0.25);
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes shimmer-blue {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-blue-effect {
+  background: linear-gradient(90deg, transparent, rgba(99, 179, 237, 0.3), transparent);
+  background-size: 200% 100%;
+  animation: shimmer-blue 2.5s infinite;
+}
